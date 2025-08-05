@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  raspberry-pi-control:
+    build: .
+    container_name: raspberry-pi-control
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOST=0.0.0.0
+      - GPIO_ENABLED=true
+    devices:
+      - "/dev/gpiochip0:/dev/gpiochip0"  # GPIO access
+      - "/dev/mem:/dev/mem"              # Memory access for GPIO
+    networks:
+      - raspberry-pi-network
+
+  nginx:
+    image: nginx:alpine
+    container_name: raspberry-pi-control-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - raspberry-pi-control
+    networks:
+      - raspberry-pi-network
+
+networks:
+  raspberry-pi-network:
+    driver: bridge
+
+volumes:
+  data:
+    driver: local
+  logs:
+    driver: local

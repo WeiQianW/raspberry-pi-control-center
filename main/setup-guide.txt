@@ -1,0 +1,76 @@
+RASPBERRY PI CONTROL CENTER - SUPER SIMPLE SETUP
+===================================================
+
+QUICK START (3 Steps):
+-------------------
+
+1. On your Raspberry Pi, run this command:
+   curl -sSL https://raw.githubusercontent.com/your-username/raspberry-pi-control-center/main/install.sh | bash
+
+2. Copy your project files to: /home/pi/raspberry-pi-control-center/
+
+3. Run: 
+   cd /home/pi/raspberry-pi-control-center
+   ./setup.sh
+
+4. Open web browser and go to: http://your-pi-ip-address
+
+THAT'S IT! Your Pi Control Center is now running!
+
+----------------------------------------------------
+
+FIND YOUR PI'S IP ADDRESS:
+-------------------------
+hostname -I
+
+ACCESS FROM ANY DEVICE:
+----------------------
+- Computer: http://pi-ip-address
+- Phone: Same URL, works in mobile browser
+- Tablet: Same URL, works in tablet browser
+
+HELPFUL COMMANDS:
+-----------------
+./update.sh    - Update the application
+./logs.sh      - See what's happening
+./restart.sh   - Restart the application
+
+IF SOMETHING GOES WRONG:
+-----------------------
+1. Check if service is running:
+   sudo systemctl status raspberry-pi-control
+
+2. See error messages:
+   ./logs.sh
+
+3. Try restarting:
+   ./restart.sh
+
+4. Make sure you copied all files:
+   ls -la /home/pi/raspberry-pi-control-center/
+
+CONNECT HARDWARE (Optional):
+--------------------------
+LED Test:
+  GPIO 2 (Pin 3) → Resistor → LED → GND (Pin 6)
+
+Button Test:
+  GPIO 23 (Pin 16) → Button → GND (Pin 20)
+
+Relay Test:
+  GPIO 17 (Pin 11) → Relay IN
+  5V (Pin 2) → Relay VCC
+  GND (Pin 6) → Relay GND
+
+WHAT YOU GET:
+------------
+✓ Web interface to control your Pi
+✓ GPIO pin control (LEDs, relays, sensors)
+✓ System monitoring (CPU, memory, temperature)
+✓ Service management (start/stop services)
+✓ Automation workflows
+✓ Real-time updates
+✓ Mobile friendly
+✓ No programming required!
+
+ENJOY YOUR RASPBERRY PI CONTROL CENTER! 🎉
